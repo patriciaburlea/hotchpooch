@@ -8,7 +8,7 @@
 .NavigationMenuList {
   height: 65px;
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   align-items: center;
   background-color: var(--bg-color);
   padding: 4px;
@@ -34,13 +34,10 @@
   font-size: 15px;
 }
 
-.Logo {
-  height: 40px;
+.Active {
+  border-radius: 4px;
+  background-color: var(--highlight);
 }
-
-/* a[aria-current="page"] {
-  color: var(--text-color);
-} */
 
 .NavigationMenuTrigger:focus,
 .NavigationMenuLink:focus {
@@ -50,6 +47,10 @@
 .NavigationMenuTrigger:hover,
 .NavigationMenuLink:hover {
   background-color: var(--highlight);
+}
+
+.Logo {
+  padding-right: 20px;
 }
 
 .CaretDown {
@@ -118,11 +119,11 @@
   background-color: var(--bg-color);
 }
 
-/* @media only screen and (min-width: 700px) {
-    .NavigationMenuViewport {
-      width: var(--radix-navigation-menu-viewport-width);
-    }
-  } */
+@media only screen and (min-width: 700px) {
+  .NavigationMenuViewport {
+    width: var(--radix-navigation-menu-viewport-width);
+  }
+}
 
 @keyframes enterFromRight {
   from {
@@ -214,10 +215,6 @@
 }
 
 /* switch  */
-/* button {
-  all: unset;
-} */
-
 .SwitchIcon {
   color: var(--text-color-inverted);
 }
