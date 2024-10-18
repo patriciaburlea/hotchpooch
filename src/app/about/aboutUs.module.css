@@ -1,0 +1,42 @@
+.RadiusImg {
+  border-radius: 20px;
+}
+
+.H1 {
+  text-align: center;
+  font-weight: 100;
+  margin-bottom: 5%;
+}
+
+.Wrapper {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15%;
+  padding-right: 15%;
+}
+
+@media only screen and (max-width: 600px) {
+  .Wrapper {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .Story {
+    flex-direction: column;
+  }
+
+  .RadiusImg {
+    width: 60%;
+  }
+
+  .ImgDiv {
+    text-align: center;
+  }
+}
+
+.Story {
+  display: flex;
+  align-items: center;
+  padding-top: 1%;
+  gap: 3%;
+}
