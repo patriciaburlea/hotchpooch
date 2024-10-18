@@ -9,11 +9,12 @@ import {
   RowsIcon,
   SunIcon,
 } from "@radix-ui/react-icons";
-
-import styles from "./navBar.module.css";
+import styles from "@/app/navBar/navBar.module.css";
 import { NavigationMenuLinkProps } from "@radix-ui/react-navigation-menu";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 type LinkProps = NavigationMenuLinkProps & {
   children: React.ReactNode;
@@ -32,13 +33,20 @@ const NavBarLink = ({ href, children }: LinkProps) => {
   );
 };
 
-export const NavBar = () => {
+const NavBarLogoLink = ({ href, children }: LinkProps) => {
+  return (
+    <NavigationMenu.Link asChild>
+      <Link href={href}>{children}</Link>
+    </NavigationMenu.Link>
+  );
+};
+
+export default function NavBar() {
+  const pathname = usePathname();
   const { setTheme, theme } = useTheme();
-  const [selectedPage, setSelectedPage] = useState("");
   const [orientation, setOrientation] = useState("horizontal");
 
   useEffect(() => {
-    setSelectedPage(window.location.pathname);
     setOrientation(window.window.innerWidth < 700 ? "vertical" : "horizontal");
     const handleResize = () => {
       // Perform actions on window resize
@@ -54,28 +62,37 @@ export const NavBar = () => {
     };
   }, []);
 
-  const customSetSelectedPage = (href: string) => {
-    setSelectedPage(href);
-  };
-
   const HorizontalMenu = (
     <>
       <NavigationMenu.Item>
-        <NavBarLink href="/">
-          <img
+        <NavBarLogoLink asChild href="/">
+          <Image
+            width={130}
+            height={30}
             className={styles.Logo}
-            src="/assets/hotchpooch_4_no_spac.png"
-            alt="logo"
+            src="/assets/hotchpooch_logo.png"
+            alt="navigate home"
           />
-        </NavBarLink>
+        </NavBarLogoLink>
       </NavigationMenu.Item>
-      <NavigationMenu.Item>
+      <NavigationMenu.Item
+        className={
+          pathname === "/home" || pathname === "/" ? styles.Active : ""
+        }
+        value="home"
+      >
         <NavBarLink href="/home">Home</NavBarLink>
       </NavigationMenu.Item>
-      <NavigationMenu.Item>
+      <NavigationMenu.Item
+        className={pathname === "/about" ? styles.Active : ""}
+        value="about"
+      >
         <NavBarLink href="/about">Povestea</NavBarLink>
       </NavigationMenu.Item>
-      <NavigationMenu.Item>
+      <NavigationMenu.Item
+        className={pathname === "/contact-us" ? styles.Active : ""}
+        value="contact-us"
+      >
         <NavBarLink href="/contact-us">Contact</NavBarLink>
       </NavigationMenu.Item>
     </>
@@ -106,11 +123,7 @@ export const NavBar = () => {
   );
   //do a fucling refactooor
   return (
-    <NavigationMenu.Root
-      // value={selectedPage}
-      // onValueChange={customSetSelectedPage}
-      className={styles.NavigationMenuRoot}
-    >
+    <NavigationMenu.Root className={styles.NavigationMenuRoot}>
       <NavigationMenu.List className={styles.NavigationMenuList}>
         {orientation === "horizontal" && HorizontalMenu}
         {orientation === "vertical" && DropdownMenu}
@@ -130,7 +143,7 @@ export const NavBar = () => {
                   style={{ paddingRight: 15 }}
                   htmlFor="theme"
                 >
-                  Dark theme
+                  Theme
                 </label>
               )}
               <Switch.Root
@@ -154,4 +167,4 @@ export const NavBar = () => {
       </NavigationMenu.List>
     </NavigationMenu.Root>
   );
-};
+}
