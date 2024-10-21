@@ -1,0 +1,17 @@
+#!/bin/sh
+
+task_types=("fix" "feature" "chore")
+echo "Please choose the type of task:"
+select type in ${task_types[@]};
+ do echo $type
+ break
+done < /dev/tty
+
+echo "Please add the name of the feature: "
+read feature < /dev/tty
+
+if [ -z "$feature" ]; then
+    sed -i.bak -e "1s/^/${task_types[$REPLY-1]}: /" "$1"
+else
+    sed -i.bak -e "1s/^/${task_types[$REPLY-1]}\/$feature: /" "$1"
+fi
