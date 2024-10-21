@@ -23,10 +23,17 @@ type LinkProps = NavigationMenuLinkProps & {
   onSelect?: ReactEventHandler<HTMLAnchorElement> | undefined;
 };
 
-const NavBarLink = ({ href, children }: LinkProps) => {
+const NavBarLink = ({
+  href,
+  children,
+  additionalClass,
+}: LinkProps & { additionalClass: string }) => {
   return (
     <NavigationMenu.Link asChild>
-      <Link className={styles.NavigationMenuLink} href={href}>
+      <Link
+        className={`${styles.NavigationMenuLink} ${additionalClass}`}
+        href={href}
+      >
         {children}
       </Link>
     </NavigationMenu.Link>
@@ -66,34 +73,42 @@ export default function NavBar() {
     <>
       <NavigationMenu.Item>
         <NavBarLogoLink asChild href="/">
-          <Image
-            width={130}
-            height={30}
-            className={styles.Logo}
-            src="/assets/hotchpooch_logo.png"
-            alt="navigate home"
-          />
+          <div className={styles.LogoContainer}>
+            <Image
+              width={130}
+              height={30}
+              className={styles.Logo}
+              src="/assets/hotchpooch_logo.png"
+              alt="navigate home"
+            />
+          </div>
         </NavBarLogoLink>
       </NavigationMenu.Item>
-      <NavigationMenu.Item
-        className={
-          pathname === "/home" || pathname === "/" ? styles.Active : ""
-        }
-        value="home"
-      >
-        <NavBarLink href="/home">Home</NavBarLink>
+      <NavigationMenu.Item>
+        <NavBarLink
+          additionalClass={
+            pathname === "/home" || pathname === "/" ? styles.Active : ""
+          }
+          href="/home"
+        >
+          Home
+        </NavBarLink>
       </NavigationMenu.Item>
-      <NavigationMenu.Item
-        className={pathname === "/about" ? styles.Active : ""}
-        value="about"
-      >
-        <NavBarLink href="/about">Povestea</NavBarLink>
+      <NavigationMenu.Item>
+        <NavBarLink
+          additionalClass={pathname === "/about" ? styles.Active : ""}
+          href="/about"
+        >
+          Povestea
+        </NavBarLink>
       </NavigationMenu.Item>
-      <NavigationMenu.Item
-        className={pathname === "/contact-us" ? styles.Active : ""}
-        value="contact-us"
-      >
-        <NavBarLink href="/contact-us">Contact</NavBarLink>
+      <NavigationMenu.Item>
+        <NavBarLink
+          additionalClass={pathname === "/contact-us" ? styles.Active : ""}
+          href="/contact-us"
+        >
+          Contact
+        </NavBarLink>
       </NavigationMenu.Item>
     </>
   );
