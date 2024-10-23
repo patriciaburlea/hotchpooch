@@ -15,6 +15,7 @@ import { useTheme } from "next-themes";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import logo from "../../../public/assets/hotchpooch_logo.png";
 
 type LinkProps = NavigationMenuLinkProps & {
   children: React.ReactNode;
@@ -27,7 +28,7 @@ const NavBarLink = ({
   href,
   children,
   additionalClass,
-}: LinkProps & { additionalClass: string }) => {
+}: LinkProps & { additionalClass?: string }) => {
   return (
     <NavigationMenu.Link asChild>
       <Link
@@ -75,10 +76,9 @@ export default function NavBar() {
         <NavBarLogoLink asChild href="/">
           <div className={styles.LogoContainer}>
             <Image
-              width={130}
               height={30}
               className={styles.Logo}
-              src="/assets/hotchpooch_logo.png"
+              src={logo}
               alt="navigate home"
             />
           </div>

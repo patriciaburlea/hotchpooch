@@ -1,5 +1,9 @@
 import React from "react";
 import styles from "./aboutUs.module.css";
+import Image from "next/image";
+import collarsBioImg from "../../../public/assets/collars_bio.jpg";
+import testerDogImg from "../../../public/assets/main_tester_dog.jpeg";
+import collarLeashImg from "../../../public/assets/collar_leash.jpg";
 
 const AboutUs = () => {
   return (
@@ -15,26 +19,28 @@ const AboutUs = () => {
           atât de versatile, încât să fie la fel de atrăgătoare pentru câini,
           cât și pentru ochiul critic al stăpânilor lor.
         </p>
-        <div className={styles.ImgDiv}>
-          <img
-            className={styles.RadiusImg}
-            width="100%"
-            height="auto"
-            src="/assets/collars_bio.jpg"
-            alt="collars"
-          />
-        </div>
+        <Image
+          sizes="22vw"
+          style={{
+            width: "100%",
+            height: "auto",
+          }}
+          className={styles.RadiusImg}
+          src={collarsBioImg}
+          alt="collars"
+        />
       </div>
       <div className={styles.Story} style={{ paddingTop: "50px" }}>
-        <div className={styles.ImgDiv}>
-          <img
-            className={styles.RadiusImg}
-            src="/assets/main_tester_dog.jpeg"
-            width="100%"
-            height="auto"
-            alt="dogTester"
-          />
-        </div>
+        <Image
+          className={styles.RadiusImg}
+          src={testerDogImg}
+          alt="dogTester"
+          sizes="23vw"
+          style={{
+            width: "100%",
+            height: "auto",
+          }}
+        />
         <h1 className={styles.H1}>Controlul calității.</h1>
         <p className={styles.Paragraph}>
           Freya nu este doar inspirația din spatele pasiunii noastre, ci și
@@ -55,23 +61,24 @@ const AboutUs = () => {
           <b>BioThane</b>: Utilizat pentru <i>lese</i> și <i>zgărzi</i>, acest
           material se remarcă prin durabilitate extremă, întreținere ușoară și
           un aspect modern, oferind o gamă variată de culori.
+          <br />
           <b>Sfoară pentru lese</b>: Un material ușor și rezistent, proiectat
           special pentru a transforma fiecare plimbare într-o experiență plăcută
           și distinctă.
           <br />
           <b>Paracord</b>: Utilizat pentru zgărzile împletite manual, adaugă un
           plus de stil și eleganță prietenului tău patruped.
-          <br />
         </p>
-        <div className={styles.ImgDiv}>
-          <img
-            className={styles.RadiusImg}
-            width="100%"
-            height="auto"
-            src="/assets/collar_leash.jpg"
-            alt="collars"
-          />
-        </div>
+        <Image
+          className={styles.RadiusImg}
+          src={collarLeashImg}
+          alt="collars"
+          sizes="40vw"
+          style={{
+            width: "100%",
+            height: "auto",
+          }}
+        />
       </div>
     </div>
   );
