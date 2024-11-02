@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
+import React, { Suspense } from "react";
 import "./globals.css";
-import { ThemeProvider } from "./providers/themeProvider";
 import NavBar from "./navBar/NavBar";
+import dynamic from "next/dynamic";
+
+const ThemeProvider = dynamic(
+  () =>
+    import("./providers/themeProvider").then((module) => module.ThemeProvider),
+  {
+    ssr: false,
+  }
+);
 
 export default function RootLayout({
   children,
@@ -12,10 +19,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ThemeProvider>
-          <NavBar />
-          {children}
-        </ThemeProvider>
+        <Suspense fallback={<div>Loading...</div>}>
+          <ThemeProvider>
+            <NavBar />
+            {children}
+          </ThemeProvider>
+        </Suspense>
       </body>
     </html>
   );
