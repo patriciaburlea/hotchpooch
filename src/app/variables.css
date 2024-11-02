@@ -1,10 +1,10 @@
 :root {
   --bg-color: #fffcf7;
+  --bg-color-inverted: #1c3041;
   --highlight: #d2daed;
   --text-color: #1c3041;
   --text-color-inverted: #fffcf7;
   --text-color-inactive: #707d88;
-  --bg-color-inverted: #1c3041;
 
   --purplish: #87255b;
   --white: #fffcf7;

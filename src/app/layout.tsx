@@ -19,12 +19,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Suspense fallback={<div>Loading...</div>}>
-          <ThemeProvider>
-            <NavBar />
-            {children}
-          </ThemeProvider>
-        </Suspense>
+        <ThemeProvider>
+          <NavBar />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

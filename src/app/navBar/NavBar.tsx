@@ -76,6 +76,7 @@ export default function NavBar() {
         <NavBarLogoLink asChild href="/">
           <div className={styles.LogoContainer}>
             <Image
+              priority
               height={30}
               className={styles.Logo}
               src={logo}
