@@ -1,15 +1,13 @@
 import styles from "./input.module.css";
 
-export const TextArea = ({
-  children,
-  className,
-  label,
-  ...props
-}: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label?: string }) => {
+export const TextArea = (
+  props: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label?: string }
+) => {
+  const { label, id, className, ...rest } = props;
   return (
-    <label>
-      <span>{label}</span>
-      <textarea className={`${className} ${styles.input}`} {...props} />
-    </label>
+    <div className={`${styles.Wrapper} ${className}`}>
+      {label && <label htmlFor={id}>{label}</label>}
+      <textarea {...rest} id={id} />
+    </div>
   );
 };

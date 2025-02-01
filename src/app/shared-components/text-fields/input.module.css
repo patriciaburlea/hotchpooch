@@ -1,4 +1,4 @@
-.input {
-  background-color: aqua;
-  width: 30vw;
+.Wrapper {
+  display: flex;
+  flex-direction: column;
 }

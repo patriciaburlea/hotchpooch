@@ -1,12 +1,32 @@
 .Wrapper {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* justify-content: center; */
   align-items: center;
-  background-color: var(--highlight);
-  width: 70vw;
+  background-color: var(--highlight-opacity);
+  height: 100vh;
+  padding-top: 5vh;
+  padding-bottom: 5vh;
+  padding-right: 10vw;
+  padding-left: 10vw;
   justify-self: center;
-  margin-top: 5vh;
-  border-radius: 20px;
-  padding-bottom: 3vh;
+}
+
+.InputsWrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.InputName {
+  grid-column-start: 1;
+}
+
+.InputEmail {
+  grid-column-start: 2;
+}
+
+.InputText {
+  grid-column-start: 1;
+  grid-column-end: 3;
 }

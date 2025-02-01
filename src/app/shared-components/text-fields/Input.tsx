@@ -1,15 +1,16 @@
-import styles from "./input.module.css";
+"use client";
 
-export const Input = ({
-  children,
-  className,
-  label,
-  ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & { label?: string }) => {
+import { useState } from "react";
+import styles from "./input.module.css";
+import { InputProps } from "./types";
+
+export const Input = (props: InputProps) => {
+  const { label, id, className, ...rest } = props;
+  const [currentValue, setCurrentValue] = useState<string>("");
   return (
-    <label>
-      <span>{label}</span>
-      <input className={`${className} ${styles.input}`} {...props} />
-    </label>
+    <div className={`${styles.Wrapper} ${className}`}>
+      {label && <label htmlFor={id}>{label}</label>}
+      <input {...rest} id={id} />
+    </div>
   );
 };
