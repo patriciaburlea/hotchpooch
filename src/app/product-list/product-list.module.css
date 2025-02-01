@@ -1,0 +1,18 @@
+.Wrapper {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: calc(100vh - 73px);
+}
+
+.Filters {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ProductList {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
