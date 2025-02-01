@@ -9,3 +9,11 @@
   text-align: center;
   text-shadow: 1px 1px var(--text-color);
 }
+
+.Button[disabled] {
+  background: var(--highlight);
+}
+
+.Button:hover {
+  background: var(--highlight);
+}
