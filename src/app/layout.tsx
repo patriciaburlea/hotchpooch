@@ -8,7 +8,7 @@ const ThemeProvider = dynamic(
   () =>
     import("./providers/themeProvider").then((module) => module.ThemeProvider),
   {
-    ssr: false,
+    ssr: true,
   }
 );
 
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <title>HotchPooch</title>
       </head>

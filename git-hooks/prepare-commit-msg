@@ -1,6 +1,6 @@
 #!/bin/sh
 
-task_types=("fix" "feature" "chore")
+task_types=("fix" "feature" "chore" "bug")
 echo "Please choose the type of task:"
 select type in ${task_types[@]};
  do echo $type
