@@ -24,7 +24,7 @@ const Contact = () => {
 
   return (
     <div className={styles.Wrapper}>
-      <h1>Contact Us</h1>
+      <h1>Scrie-ne!</h1>
 
       <form onSubmit={(e) => logSubmit(e)}>
         <span className={styles.InputsWrapper}>
@@ -40,9 +40,15 @@ const Contact = () => {
             name="email"
             label="Email"
           />
-          <TextArea className={styles.InputText} />
+          <TextArea
+            className={styles.InputText}
+            id="text"
+            name="text"
+            label="Labuta pe tastatura!"
+            rows={6}
+          />
         </span>
-        <button type="submit">Submit</button>
+        <button type="submit">Trimite</button>
       </form>
     </div>
   );

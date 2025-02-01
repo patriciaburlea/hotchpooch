@@ -10,7 +10,7 @@ export const Input = (props: InputProps) => {
   return (
     <div className={`${styles.Wrapper} ${className}`}>
       {label && <label htmlFor={id}>{label}</label>}
-      <input {...rest} id={id} />
+      <input {...rest} id={id} className={`${styles.Input}`} />
     </div>
   );
 };

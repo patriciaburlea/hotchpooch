@@ -127,7 +127,7 @@ export default function NavBar() {
               <NavBarLink href="/">Home</NavBarLink>
             </NavigationMenu.Item>
             <NavigationMenu.Item>
-              <NavBarLink href="/about-us">About Us</NavBarLink>
+              <NavBarLink href="/about">About Us</NavBarLink>
             </NavigationMenu.Item>
             <NavigationMenu.Item>
               <NavBarLink href="/contact-us">Contact</NavBarLink>
@@ -154,13 +154,9 @@ export default function NavBar() {
           <form>
             <div style={{ display: "flex", alignItems: "center" }}>
               {orientation === "horizontal" && (
-                <label
-                  className={styles.Label}
-                  style={{ paddingRight: 15 }}
-                  htmlFor="theme"
-                >
+                <span className={styles.Label} style={{ paddingRight: 15 }}>
                   Theme
-                </label>
+                </span>
               )}
               <Switch.Root
                 checked={theme === "dark"}

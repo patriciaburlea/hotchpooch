@@ -1,7 +1,6 @@
 .Wrapper {
   display: flex;
   flex-direction: column;
-  /* justify-content: center; */
   align-items: center;
   background-color: var(--highlight-opacity);
   height: 100vh;
@@ -15,7 +14,8 @@
 .InputsWrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  row-gap: 5vh;
+  column-gap: 3vw;
 }
 
 .InputName {

@@ -7,7 +7,7 @@ export const TextArea = (
   return (
     <div className={`${styles.Wrapper} ${className}`}>
       {label && <label htmlFor={id}>{label}</label>}
-      <textarea {...rest} id={id} />
+      <textarea {...rest} id={id} className={`${styles.TextArea}`} />
     </div>
   );
 };
