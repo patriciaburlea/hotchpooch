@@ -14,6 +14,10 @@
   --dark-blue: #1c3041;
   --greenish: #69a197;
   --purplish900: #f1cadf;
+
+  --info-color: #228be6;
+  --error-color: #fa5252;
+  --success-color: #40c057;
 }
 
 [data-theme="dark"] {
@@ -31,4 +35,8 @@
   --pink: #e58c8a;
   --dark-blue: #1c3041;
   --greenish: #69a197;
+
+  --info-color: #228be6;
+  --error-color: #fa5252;
+  --success-color: #40c057;
 }

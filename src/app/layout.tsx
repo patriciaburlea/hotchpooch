@@ -1,7 +1,8 @@
-import React, { Suspense } from "react";
+import React from "react";
 import "./globals.css";
 import NavBar from "./navBar/NavBar";
 import dynamic from "next/dynamic";
+import * as Toast from "@radix-ui/react-toast";
 
 const ThemeProvider = dynamic(
   () =>
@@ -19,10 +20,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ThemeProvider>
-          <NavBar />
-          {children}
-        </ThemeProvider>
+        <Toast.Provider>
+          <ThemeProvider>
+            <NavBar />
+            <Toast.Viewport className="ToastViewport" />
+            {children}
+          </ThemeProvider>
+        </Toast.Provider>
       </body>
     </html>
   );
