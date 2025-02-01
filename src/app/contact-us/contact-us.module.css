@@ -1,0 +1,37 @@
+.Wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10vh;
+  background-color: var(--highlight-opacity);
+  height: calc(100vh - 73px);
+  padding-right: 10vw;
+  padding-left: 10vw;
+  justify-self: center;
+}
+
+.FormWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 5vh;
+}
+
+.InputsWrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 5vh;
+  column-gap: 3vw;
+}
+
+.InputName {
+  grid-column-start: 1;
+}
+
+.InputEmail {
+  grid-column-start: 2;
+}
+
+.InputText {
+  grid-column-start: 1;
+  grid-column-end: 3;
+}

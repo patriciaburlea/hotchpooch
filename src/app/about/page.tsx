@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./aboutUs.module.css";
+import styles from "./about-us.module.css";
 import Image from "next/image";
 import collarsBioImg from "../../../public/assets/collars_bio.jpg";
 import testerDogImg from "../../../public/assets/main_tester_dog.jpeg";
