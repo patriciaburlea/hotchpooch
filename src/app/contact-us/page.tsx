@@ -2,19 +2,25 @@
 import React from "react";
 import styles from "./contact-us.module.css";
 import { Button, Input, TextArea } from "../shared-components";
+import { ContactFormData } from "./types";
 
 const Contact = () => {
-  // const logSubmit = (e: any) => {
-  //   console.warn("submit", e);
-  // };
-
-  const logSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const logSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); // Prevent the form from submitting the traditional way
 
     const formData = new FormData(e.currentTarget); // Gather form data
-    const data = Object.fromEntries(formData.entries()); // Convert form data to an object
+    const data = Object.fromEntries(formData.entries()) as ContactFormData; // Convert form data to an object
 
-    console.warn("Form data:", data);
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    const responseData = await response.json();
+    if (responseData.success) {
+      console.warn("Success", responseData);
+    }
   };
   // const logSubmitOnAction = (e: any) => {
   //   const query = e.get("name");
@@ -32,7 +38,7 @@ const Contact = () => {
             className={styles.InputName}
             name="name"
             id="name"
-            label="Name"
+            label="Numele tau si al blanosului"
           />
           <Input
             className={styles.InputEmail}
