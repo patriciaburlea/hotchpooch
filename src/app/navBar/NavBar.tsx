@@ -105,6 +105,14 @@ export default function NavBar() {
       </NavigationMenu.Item>
       <NavigationMenu.Item>
         <NavBarLink
+          additionalClass={pathname === "/product-list" ? styles.Active : ""}
+          href="/product-list"
+        >
+          Produsele noastre
+        </NavBarLink>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item>
+        <NavBarLink
           additionalClass={pathname === "/contact-us" ? styles.Active : ""}
           href="/contact-us"
         >
@@ -128,6 +136,9 @@ export default function NavBar() {
             </NavigationMenu.Item>
             <NavigationMenu.Item>
               <NavBarLink href="/about">About Us</NavBarLink>
+            </NavigationMenu.Item>
+            <NavigationMenu.Item>
+              <NavBarLink href="/product-list">Produse</NavBarLink>
             </NavigationMenu.Item>
             <NavigationMenu.Item>
               <NavBarLink href="/contact-us">Contact</NavBarLink>

@@ -1,10 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import styles from "./contact-us.module.css";
-import { Button, Input, TextArea } from "../shared-components";
+import { Button, Input, TextArea, Toast } from "../shared-components";
 import { ContactFormData } from "./types";
 import LoadingSpinner from "../shared-components/loading/LoadingSpinner";
-import { Toast } from "../shared-components/toast/Toast";
 
 const Contact = () => {
   const [name, setName] = useState("");

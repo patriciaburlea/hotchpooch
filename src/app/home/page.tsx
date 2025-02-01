@@ -1,6 +1,8 @@
 import React from "react";
 import styles from "./home.module.css";
 
-export const Home = () => {
+const Home = () => {
   return <div className={styles.Wrapper}></div>;
 };
+
+export default Home;
