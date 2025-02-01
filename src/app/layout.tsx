@@ -19,6 +19,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <title>HotchPooch</title>
+      </head>
       <body>
         <Toast.Provider>
           <ThemeProvider>
