@@ -55,10 +55,10 @@ export default function NavBar() {
   const [orientation, setOrientation] = useState("horizontal");
 
   useEffect(() => {
-    setOrientation(window.window.innerWidth < 700 ? "vertical" : "horizontal");
+    setOrientation(window.innerWidth < 700 ? "vertical" : "horizontal");
     const handleResize = () => {
       // Perform actions on window resize
-      if (window.window.innerWidth < 700) {
+      if (window.innerWidth < 700) {
         setOrientation("vertical");
       } else {
         setOrientation("horizontal");
