@@ -2,13 +2,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 10vh;
   background-color: var(--highlight-opacity);
-  height: 100vh;
-  padding-top: 5vh;
-  padding-bottom: 5vh;
+  height: calc(100vh - 73px);
   padding-right: 10vw;
   padding-left: 10vw;
   justify-self: center;
+}
+
+.FormWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 5vh;
 }
 
 .InputsWrapper {

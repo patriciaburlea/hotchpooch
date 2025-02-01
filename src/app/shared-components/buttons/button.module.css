@@ -1,0 +1,11 @@
+.Button {
+  background: var(--highlight-2);
+  border: 2px solid var(--highlight);
+  border-radius: 10px;
+  box-shadow: 0 1px var(--highlight-2);
+  padding: 10px 30px;
+  color: var(--text-color);
+  font: bold;
+  text-align: center;
+  text-shadow: 1px 1px var(--text-color);
+}

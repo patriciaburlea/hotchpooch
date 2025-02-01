@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import styles from "./contact-us.module.css";
-import { Input, TextArea } from "../shared-components";
+import { Button, Input, TextArea } from "../shared-components";
 
 const Contact = () => {
   // const logSubmit = (e: any) => {
@@ -26,7 +26,7 @@ const Contact = () => {
     <div className={styles.Wrapper}>
       <h1>Scrie-ne!</h1>
 
-      <form onSubmit={(e) => logSubmit(e)}>
+      <form className={styles.FormWrapper} onSubmit={(e) => logSubmit(e)}>
         <span className={styles.InputsWrapper}>
           <Input
             className={styles.InputName}
@@ -48,7 +48,7 @@ const Contact = () => {
             rows={6}
           />
         </span>
-        <button type="submit">Trimite</button>
+        <Button type="submit">Trimite</Button>
       </form>
     </div>
   );
