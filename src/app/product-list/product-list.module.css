@@ -1,18 +1,27 @@
-.Wrapper {
+.WrapperFilters {
   display: flex;
   flex-direction: row;
-  width: 100%;
   height: calc(100vh - 73px);
+  position: fixed;
+  gap: 20px;
 }
 
 .Filters {
   display: flex;
   flex-direction: column;
   height: 100%;
+  align-self: center;
+  justify-content: center;
 }
 
-.ProductList {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+.ProductCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  /* grid-auto-rows: auto; Each row adjusts to content */
+  /* grid-auto-flow: row dense; Fills rows first */
+  row-gap: 30px;
+  column-gap: 50px;
+  max-width: 100%;
+  margin: auto;
 }

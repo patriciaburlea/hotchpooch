@@ -5,6 +5,8 @@ import { Button, Input, TextArea, Toast } from "../shared-components";
 import { ContactFormData } from "./types";
 import LoadingSpinner from "../shared-components/loading/LoadingSpinner";
 
+//use server actions instead of react state
+
 const Contact = () => {
   // put al these into an object
   const [formData, setFormData] = useState({
