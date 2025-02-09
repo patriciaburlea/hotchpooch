@@ -5,7 +5,6 @@ import { Button, Input, TextArea } from "../shared-components";
 import { ContactFormData } from "./types";
 import LoadingSpinner from "../shared-components/loading/LoadingSpinner";
 import { Toast } from "../shared-components/toast/Toast";
-import { form } from "motion/react-m";
 
 const Contact = () => {
   // put al these into an object
