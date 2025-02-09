@@ -1,9 +1,36 @@
+.Wrapper {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  column-gap: 20px;
+}
+
 .WrapperFilters {
   display: flex;
   flex-direction: row;
   height: calc(100vh - 73px);
-  position: fixed;
+  position: sticky;
+  top: 0;
   gap: 20px;
+  padding-left: 20px;
+  grid-column-start: 1;
+}
+
+.ProductList {
+  grid-column-start: 3;
+}
+
+.Separator {
+  grid-column-start: 2;
+  height: 50vh;
+}
+
+.SeparatorWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100vh - 73px);
+  position: sticky;
+  top: 0;
 }
 
 .Filters {
@@ -18,8 +45,6 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   justify-items: center;
-  /* grid-auto-rows: auto; Each row adjusts to content */
-  /* grid-auto-flow: row dense; Fills rows first */
   row-gap: 30px;
   column-gap: 50px;
   max-width: 100%;

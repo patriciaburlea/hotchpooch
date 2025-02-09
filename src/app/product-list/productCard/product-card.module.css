@@ -14,7 +14,8 @@
   background-color: var(--bg-color);
 }
 
-.Wrapper:hover {
+.Wrapper:hover,
+.Wrapper:focus {
   transform: scale(1.1) rotate(5deg);
   --max-width: 300px;
   max-height: 300px;
@@ -25,6 +26,10 @@
     hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
   background-color: var(--bg-color);
   z-index: 123;
+}
+
+.Wrapper:focus {
+  outline: 1px solid blue;
 }
 
 .ImageWrapper {
