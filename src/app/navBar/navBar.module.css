@@ -116,7 +116,7 @@
   position: absolute;
   display: flex;
   justify-content: center;
-  width: 100%;
+  width: 100vw;
   top: 45px;
   left: 0;
   perspective: 2000px;
@@ -265,5 +265,33 @@
   padding-right: 10px;
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 700px) {
+  .HorizontalMenu {
+    display: none;
+  }
+  .Label {
+    display: none;
+  }
+  .VerticalMenu {
+    display: block;
+  }
+}
+
+@media only screen and (min-width: 701px) {
+  .HorizontalMenu {
+    display: block;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .VerticalMenu {
+    display: none;
+  }
+
+  .Label {
+    display: block;
+  }
 }
