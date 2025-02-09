@@ -5,11 +5,15 @@ import { Button, Input, TextArea } from "../shared-components";
 import { ContactFormData } from "./types";
 import LoadingSpinner from "../shared-components/loading/LoadingSpinner";
 import { Toast } from "../shared-components/toast/Toast";
+import { form } from "motion/react-m";
 
 const Contact = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [text, setText] = useState("");
+  // put al these into an object
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    text: "",
+  });
   const [success, setSuccess] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [toastOpen, setToastOpen] = useState(false);
@@ -30,9 +34,7 @@ const Contact = () => {
     const responseData = await response.json();
     if (responseData.success) {
       setSuccess(true);
-      setEmail("");
-      setName("");
-      setText("");
+      setFormData({ name: "", email: "", text: "" });
     } else {
       setSuccess(false);
     }
@@ -59,8 +61,10 @@ const Contact = () => {
             <Input
               className={styles.InputName}
               name="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              value={formData.name}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
               id="name"
               label="Nume"
               required
@@ -69,8 +73,10 @@ const Contact = () => {
               className={styles.InputEmail}
               id="email"
               name="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
               type="email"
               required
               label="Email"
@@ -79,8 +85,10 @@ const Contact = () => {
               className={styles.InputText}
               id="text"
               name="text"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
+              value={formData.text}
+              onChange={(e) =>
+                setFormData({ ...formData, text: e.target.value })
+              }
               required
               label="Labuta pe tastatura!"
               rows={6}
