@@ -71,7 +71,7 @@ export default function NavBar() {
   }, []);
 
   const HorizontalMenu = (
-    <>
+    <span className={styles.HorizontalMenu}>
       <NavigationMenu.Item>
         <NavBarLogoLink asChild href="/">
           <div className={styles.LogoContainer}>
@@ -111,12 +111,12 @@ export default function NavBar() {
           Contact
         </NavBarLink>
       </NavigationMenu.Item>
-    </>
+    </span>
   );
 
-  const DropdownMenu = (
-    <>
-      <NavigationMenu.Item className={styles.VerticalMenu}>
+  const VerticalMenu = (
+    <span className={styles.VerticalMenu}>
+      <NavigationMenu.Item>
         <NavigationMenu.Trigger className={styles.NavigationMenuTrigger}>
           <RowsIcon />
           <CaretDownIcon className={styles.CarretDown} aria-hidden />
@@ -135,47 +135,45 @@ export default function NavBar() {
           </ul>
         </NavigationMenu.Content>
       </NavigationMenu.Item>
-    </>
+      <div className={styles.ViewportPosition}>
+        <NavigationMenu.Viewport className={styles.NavigationMenuViewport} />
+      </div>
+    </span>
   );
-  //do a fucling refactooor
+
+  const ThemeSwitch = (
+    <NavigationMenu.Item className={styles.Switch}>
+      <form>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <span className={styles.Label} style={{ paddingRight: 15 }}>
+            Theme
+          </span>
+          <Switch.Root
+            checked={theme === "dark"}
+            onCheckedChange={() =>
+              setTheme(theme === "light" ? "dark" : "light")
+            }
+            className={styles.SwitchRoot}
+          >
+            <Switch.Thumb className={styles.SwitchThumb} id="theme" asChild>
+              {theme === "dark" ? (
+                <MoonIcon width="15px" className={styles.SwitchIcon} />
+              ) : (
+                <SunIcon width="15px" className={styles.SwitchIcon} />
+              )}
+            </Switch.Thumb>
+          </Switch.Root>
+        </div>
+      </form>
+    </NavigationMenu.Item>
+  );
+
   return (
     <NavigationMenu.Root className={styles.NavigationMenuRoot}>
       <NavigationMenu.List className={styles.NavigationMenuList}>
-        {orientation === "horizontal" && HorizontalMenu}
-        {orientation === "vertical" && DropdownMenu}
-        {orientation === "vertical" && (
-          <div className={styles.ViewportPosition}>
-            <NavigationMenu.Viewport
-              className={styles.NavigationMenuViewport}
-            />
-          </div>
-        )}
-        <NavigationMenu.Item className={styles.Switch}>
-          <form>
-            <div style={{ display: "flex", alignItems: "center" }}>
-              {orientation === "horizontal" && (
-                <span className={styles.Label} style={{ paddingRight: 15 }}>
-                  Theme
-                </span>
-              )}
-              <Switch.Root
-                checked={theme === "dark"}
-                onCheckedChange={() =>
-                  setTheme(theme === "light" ? "dark" : "light")
-                }
-                className={styles.SwitchRoot}
-              >
-                <Switch.Thumb className={styles.SwitchThumb} id="theme" asChild>
-                  {theme === "dark" ? (
-                    <MoonIcon width="15px" className={styles.SwitchIcon} />
-                  ) : (
-                    <SunIcon width="15px" className={styles.SwitchIcon} />
-                  )}
-                </Switch.Thumb>
-              </Switch.Root>
-            </div>
-          </form>
-        </NavigationMenu.Item>
+        {HorizontalMenu}
+        {VerticalMenu}
+        {ThemeSwitch}
       </NavigationMenu.List>
     </NavigationMenu.Root>
   );
