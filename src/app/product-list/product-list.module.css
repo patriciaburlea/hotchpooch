@@ -33,14 +33,6 @@
   top: 0;
 }
 
-.Filters {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  align-self: center;
-  justify-content: center;
-}
-
 .ProductCards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -1,6 +1,7 @@
 :root {
   --bg-color: #fffcf7;
   --bg-color-inverted: #1c3041;
+  --highlight-darker: #2c3f51;
   --highlight: #d2daed;
   --highlight-2: #e5e9f2;
   --highlight-opacity: rgb(210 218 237/ 0.3);
@@ -23,6 +24,7 @@
 [data-theme="dark"] {
   --bg-color: #1c3041;
   --bg-color-inverted: #f7fdff;
+  --highlight-darker: #dde0e1;
   --highlight: #355a7b;
   --highlight-2: #32628d;
   --highlight-opacity: rgb(53 90 123/ 0.3);

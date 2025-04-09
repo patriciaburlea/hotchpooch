@@ -1,3 +1,9 @@
-export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
-    label?: string;
+import { ComponentProps } from "react";
+
+export type InputProps = ComponentProps<"input"> & {
+  label?: string;
+};
+
+export type TextareaProps = ComponentProps<"textarea"> & {
+  label?: string;
 };

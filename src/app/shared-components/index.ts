@@ -4,3 +4,6 @@ export * from "./buttons/Button";
 export * from "./loading/LoadingSpinner";
 export * from "./toast/Toast";
 export * from "./separator/Separator";
+export * from "./radio-button/RadioButton";
+export * from "./radio-button/RadioButtonGroup";
+export * from "./checkbox/Checkbox";
