@@ -1,0 +1,15 @@
+.Wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.Label {
+  font-weight: 600;
+}
+
+.ChildrenWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

@@ -1,0 +1,9 @@
+.Separator {
+  background-color: var(--highlight-2);
+}
+.Separator[data-orientation="horizontal"] {
+  height: 1px;
+}
+.Separator[data-orientation="vertical"] {
+  width: 1px;
+}

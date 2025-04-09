@@ -1,0 +1,15 @@
+.Wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.RadioGroupRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.Title {
+  font-weight: 600;
+}
