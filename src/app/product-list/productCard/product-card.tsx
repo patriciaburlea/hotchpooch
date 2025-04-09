@@ -1,7 +1,6 @@
 import { SeparatorLine } from "../../shared-components";
 import style from "./product-card.module.css";
 import Image from "next/image";
-import collarsBioImg from "../../../../public/assets/collars_bio.jpg";
 
 const ProductCard = () => {
   return (
