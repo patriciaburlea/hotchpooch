@@ -12,6 +12,13 @@
   background-color: var(--bg-color);
 }
 
+.ImageWrapper {
+  height: 200px;
+  width: clamp(150px, 30vw, 250px);
+  position: relative;
+  overflow: hidden;
+}
+
 .Wrapper:hover,
 .Wrapper:focus {
   cursor: pointer;
@@ -19,17 +26,14 @@
     hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
   background-color: var(--bg-color);
   z-index: 800;
+
+  .ImageWrapper img {
+    transform: scaleY(1.2);
+  }
 }
 
 .Wrapper:focus {
   outline: 1px solid blue;
-}
-
-.ImageWrapper {
-  height: 200px;
-  /* width: 200px; */
-  width: clamp(150px, 30vw, 250px);
-  position: relative;
 }
 
 .HoverText {

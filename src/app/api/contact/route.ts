@@ -16,9 +16,6 @@ export async function POST(req: Request) {
   try {
     // Parse the incoming JSON body
     const { name, email, text } = await req.json();
-    // const sth = await req.text();
-    console.log("data", name, email, text);
-
     // SMTP Transporter Setup
     const transporter = nodemailer.createTransport({
       host: "smtp.gmail.com", // Change for your SMTP provider

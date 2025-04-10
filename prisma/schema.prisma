@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model Photo {
+  id         String  @id(map: "PHOTO_pkey") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  url        String  @db.VarChar
+  product_id String  @db.Uuid
+  Product    Product @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "PHOTO_product_id_fkey")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model Product {
+  id              String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type            String  @default("") @db.VarChar
+  cover_photo_url String  @default("") @db.VarChar
+  name            String  @db.VarChar
+  price           String  @db.VarChar
+  Photo           Photo[]
+}
