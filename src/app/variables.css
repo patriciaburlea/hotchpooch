@@ -1,8 +1,17 @@
 :root {
+  /* new vars */
   --bg-color: #fffcf7;
-  --bg-color-inverted: #1c3041;
-  --highlight-darker: #2c3f51;
+  --bg-color-inverted: #2e2b27;
+  --green: #6aa097;
+  --pink: #e68b8a;
+  --text-inactive: #444444;
+  --text-active: #2e2b27;
+  --text-active-inverted: #fffcf7;
   --highlight: #d2daed;
+
+  /* old vars */
+  --highlight-darker: #2c3f51;
+
   --highlight-2: #e5e9f2;
   --highlight-opacity: rgb(210 218 237/ 0.3);
   --text-color: #1c3041;
@@ -22,6 +31,9 @@
 }
 
 [data-theme="dark"] {
+  /* new vars */
+
+  /* old vars */
   --bg-color: #1c3041;
   --bg-color-inverted: #f7fdff;
   --highlight-darker: #dde0e1;
