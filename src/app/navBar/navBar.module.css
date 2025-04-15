@@ -3,20 +3,65 @@
   top: 0;
   width: 100%;
   z-index: 999;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+.Hide {
+  transform: translateY(-100%);
 }
 
 .NavigationMenuList {
-  height: 65px;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
+  min-height: 80px;
+  display: grid;
   background-color: var(--bg-color);
   padding: 4px;
-  border-radius: 6px;
-  gap: 4px;
   list-style: none;
-  box-shadow: 0 2px 10px var(--highlight);
   margin: 0;
+  grid-template-columns: auto auto auto auto auto;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  column-gap: 55px;
+}
+
+@media (max-width: 1024px) {
+  .NavigationMenuList {
+    column-gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .NavigationMenuList {
+    padding-top: 20px;
+    column-gap: 20px;
+    row-gap: 10px;
+    grid-template-columns: auto auto auto auto;
+    grid-template-rows: auto auto;
+
+    .Logo {
+      grid-column-start: 1;
+      grid-column-end: 5;
+      grid-row-start: 1;
+      justify-self: center;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .NavigationMenuList {
+    padding-top: 20px;
+    column-gap: 0px;
+    row-gap: 5px;
+    grid-template-columns: auto auto auto auto;
+    grid-template-rows: auto auto;
+
+    .Logo {
+      grid-column-start: 1;
+      grid-column-end: 5;
+      grid-row-start: 1;
+      justify-self: center;
+    }
+  }
 }
 
 .NavigationMenuTrigger,
@@ -27,271 +72,17 @@
   font-weight: 500;
   line-height: 1;
   border-radius: 4px;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--text-color-inactive);
   display: block;
   text-decoration: none;
-  font-size: 15px;
 }
 
 .Active {
   color: var(--text-color);
 }
 
-.NavigationMenuTrigger:focus,
-.NavigationMenuLink:focus {
-  box-shadow: 0 0 0 2px var(--text-color);
-}
-
 .NavigationMenuTrigger:hover,
 .NavigationMenuLink:hover {
   background-color: var(--highlight);
-}
-
-.Logo {
-  padding-left: 20px;
-  padding-right: 30px;
-}
-
-.LogoContainer {
-  display: flex;
-}
-
-.CaretDown {
-  position: relative;
-  top: 1px;
-  transition: transform 250ms ease;
-}
-[data-state="open"] > .CaretDown {
-  transform: rotate(-180deg);
-}
-
-.VerticalMenu {
-  padding-left: 10px;
-  position: absolute;
-}
-
-.NavigationMenuContent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  animation-duration: 250ms;
-  animation-timing-function: ease;
-}
-.NavigationMenuContent[data-motion="from-start"] {
-  animation-name: enterFromLeft;
-}
-.NavigationMenuContent[data-motion="from-end"] {
-  animation-name: enterFromRight;
-}
-.NavigationMenuContent[data-motion="to-start"] {
-  animation-name: exitToLeft;
-}
-.NavigationMenuContent[data-motion="to-end"] {
-  animation-name: exitToRight;
-}
-
-.NavigationMenuViewport {
-  position: relative;
-  transform-origin: top center;
-  margin-top: 10px;
-  width: 100%;
-  background-color: var(--bg-color);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: hsl(206 22% 7% / 35%) 0px 10px 38px -10px,
-    hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
-  height: var(--radix-navigation-menu-viewport-height);
-  transition: width, height, 300ms ease;
-}
-.NavigationMenuViewport[data-state="open"] {
-  animation: scaleIn 200ms ease;
-}
-.NavigationMenuViewport[data-state="closed"] {
-  animation: scaleOut 200ms ease;
-}
-
-.ViewportPosition {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  width: 100vw;
-  top: 45px;
-  left: 0;
-  perspective: 2000px;
-  background-color: var(--bg-color);
-}
-
-@media only screen and (min-width: 700px) {
-  .NavigationMenuViewport {
-    width: var(--radix-navigation-menu-viewport-width);
-  }
-}
-
-@keyframes enterFromRight {
-  from {
-    opacity: 0;
-    transform: translateX(200px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes enterFromLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-200px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes exitToRight {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(200px);
-  }
-}
-
-@keyframes exitToLeft {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-200px);
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: rotateX(-30deg) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: rotateX(0deg) scale(1);
-  }
-}
-
-@keyframes scaleOut {
-  from {
-    opacity: 1;
-    transform: rotateX(0deg) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: rotateX(-10deg) scale(0.95);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-.FormLabel {
-  margin-bottom: 20px;
-  font-size: small;
-}
-
-/* switch  */
-.SwitchIcon {
-  color: var(--text-color-inverted);
-}
-
-.SwitchRoot {
-  width: 42px;
-  height: 25px;
-  background-color: var(--bg-color);
-  border-radius: 9999px;
-  position: relative;
-  box-shadow: 0 2px 10px var(--bg-color-inverted);
-}
-.SwitchRoot:focus {
-  box-shadow: 0 0 0 2px var(--bg-color-inverted);
-}
-.SwitchRoot[data-state="checked"] {
-  background-color: var(--bg-color);
-}
-
-.SwitchThumb {
-  display: block;
-  width: 21px;
-  height: 21px;
-  background-color: var(--bg-color-inverted);
-  border-radius: 9999px;
-  box-shadow: 0 2px 2px var(--highlight);
-  transition: transform 100ms;
-  transform: translateX(2px);
-  will-change: transform;
-}
-
-.SwitchThumb[data-state="checked"] {
-  transform: translateX(19px);
-}
-
-.Label {
-  color: var(--text-color);
-  font-size: 15px;
-  line-height: 1;
-}
-
-.Switch {
-  margin-left: auto;
-  padding-right: 10px;
-}
-
-@media only screen and (max-width: 700px) {
-  .HorizontalMenu {
-    display: none;
-  }
-  .Label {
-    display: none;
-  }
-  .VerticalMenu {
-    display: block;
-  }
-}
-
-@media only screen and (min-width: 701px) {
-  .HorizontalMenu {
-    display: block;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 4px;
-    list-style: none;
-  }
-
-  .VerticalMenu {
-    display: none;
-  }
-
-  .Label {
-    display: block;
-  }
 }
